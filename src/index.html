@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AIO Client</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Sidomeny -->
+    <aside class="sidebar">
+      <div class="logo">
+        <div class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h4M8 10v4M15 13h.01M18 11h.01"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z"/></svg>
+        </div>
+        <div>
+          <div class="logo-name">AIO Client</div>
+          <div class="logo-sub">Alla spel. Ett ställe.</div>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Huvudmeny">
+        <button class="nav-item active" data-page="hem">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          Hem
+        </button>
+        <button class="nav-item" data-page="bibliotek">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          Bibliotek
+        </button>
+        <button class="nav-item" data-page="vanner">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Vänner
+        </button>
+        <button class="nav-item" data-page="samtal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></svg>
+          Samtal
+        </button>
+        <button class="nav-item" data-page="konto">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 8 0 0 1 16 0v1"/></svg>
+          Konto
+        </button>
+        <button class="nav-item" data-page="installningar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+          Inställningar
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <!-- Uppdateringsknappen är dold tills en ny version faktiskt hittas.
+             main.js visar den bara när check_for_update svarar available=true. -->
+        <button id="update-button" class="update-button" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+          <span id="update-button-text">Uppdatering finns</span>
+        </button>
+        <div class="version" id="version-label">Version …</div>
+      </div>
+    </aside>
+
+    <!-- Innehåll -->
+    <main class="content">
+      <section class="page active" id="page-hem">
+        <h1>Välkommen till AIO Client</h1>
+        <p class="lead">Det här är v1 — själva klienten med automatiska uppdateringar.
+          I nästa versioner kopplar du dina spelkonton och får bibliotek, vänner och samtal på ett ställe.</p>
+
+        <h2>Plattformar</h2>
+        <div class="cards">
+          <div class="card"><div class="card-title">Steam</div><div class="card-sub">Bibliotek, vänner och aktivitet</div><span class="badge">Kommer i v2</span></div>
+          <div class="card"><div class="card-title">Epic Games</div><div class="card-sub">Bibliotek och vänner</div><span class="badge">Kommer i v2</span></div>
+          <div class="card"><div class="card-title">GOG</div><div class="card-sub">Bibliotek</div><span class="badge">Senare</span></div>
+          <div class="card"><div class="card-title">Xbox</div><div class="card-sub">Bibliotek och vänner</div><span class="badge">Senare</span></div>
+        </div>
+
+        <h2>Planen framåt</h2>
+        <ol class="roadmap">
+          <li><strong>v1 (nu):</strong> Klient för Windows + OTA-uppdateringar via GitHub</li>
+          <li><strong>v2:</strong> Logga in med Steam och Epic, synka bibliotek</li>
+          <li><strong>v3:</strong> Vänner och deras aktivitet från alla plattformar</li>
+          <li><strong>v4:</strong> Röstsamtal likt Discord</li>
+          <li><strong>v5:</strong> Mobilapp (Android/iOS) från samma kodbas</li>
+        </ol>
+      </section>
+
+      <section class="page" id="page-bibliotek">
+        <h1>Bibliotek</h1>
+        <div class="empty">
+          <p>Inga spel än.</p>
+          <p class="muted">När Steam- och Epic-inloggningen kommer i v2 synkas dina spel hit automatiskt.</p>
+        </div>
+      </section>
+
+      <section class="page" id="page-vanner">
+        <h1>Vänner</h1>
+        <div class="empty">
+          <p>Inga vänner att visa än.</p>
+          <p class="muted">I v3 ser du vänner från alla plattformar här, med vad de spelar just nu.</p>
+        </div>
+      </section>
+
+      <section class="page" id="page-samtal">
+        <h1>Samtal</h1>
+        <div class="empty">
+          <p>Röstsamtal kommer i v4.</p>
+          <p class="muted">Då kan du ringa vänner som också har AIO Client, likt Discord.</p>
+        </div>
+      </section>
+
+      <section class="page" id="page-konto">
+        <h1>Konto</h1>
+        <p class="lead">Koppla dina spelkonton här när inloggningen är klar i v2.</p>
+        <div class="account-list">
+          <div class="account-row"><span>Steam</span><button disabled>Anslut (v2)</button></div>
+          <div class="account-row"><span>Epic Games</span><button disabled>Anslut (v2)</button></div>
+          <div class="account-row"><span>GOG</span><button disabled>Anslut (senare)</button></div>
+          <div class="account-row"><span>Xbox</span><button disabled>Anslut (senare)</button></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-installningar">
+        <h1>Inställningar</h1>
+        <div class="settings-card">
+          <h2>Uppdateringar</h2>
+          <p class="muted">Klienten kollar automatiskt efter nya versioner vid start, var 15:e minut
+            och när fönstret får fokus. Uppdateringsknappen i menyn visas bara när en ny version
+            faktiskt finns. Nödvändiga säkerhetsuppdateringar kontrolleras var 5:e minut och
+            visas direkt som en popup som måste installeras.</p>
+          <p>Nuvarande version: <strong id="settings-version">…</strong></p>
+          <p id="update-status" class="update-status" role="status">Inte kontrollerat än.</p>
+          <button id="check-update-button" class="primary-button">Sök efter uppdateringar</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Uppdateringsdialog -->
+  <div id="update-modal" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="update-modal-title">
+      <h2 id="update-modal-title">Ny version finns</h2>
+      <div id="mandatory-banner" class="mandatory-banner" hidden>
+        <strong>Nödvändig säkerhetsuppdatering.</strong>
+        <span id="mandatory-message">Den här versionen måste installeras för att fortsätta använda appen.</span>
+      </div>
+      <p id="update-modal-version" class="muted"></p>
+      <div id="update-notes" class="update-notes"></div>
+
+      <div id="update-progress-wrap" hidden>
+        <div class="progress-track"><div id="update-progress-bar" class="progress-bar"></div></div>
+        <p id="update-progress-text" class="muted">Laddar ner…</p>
+      </div>
+
+      <p id="update-error" class="error" hidden></p>
+
+      <div class="modal-actions">
+        <button id="update-cancel" class="ghost-button">Senare</button>
+        <button id="update-retry" class="primary-button" hidden>Försök igen</button>
+        <button id="update-install" class="primary-button">Ladda ner och installera</button>
+        <button id="update-restart" class="primary-button" hidden>Starta om nu</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>

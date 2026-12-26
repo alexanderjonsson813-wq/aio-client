@@ -1,0 +1,55 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "app": {
+    "security": {
+      "csp": "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' ipc: http://ipc.localhost https://raw.githubusercontent.com"
+    },
+    "windows": [
+      {
+        "center": true,
+        "height": 800,
+        "minHeight": 600,
+        "minWidth": 960,
+        "resizable": true,
+        "title": "AIO Client",
+        "width": 1280
+      }
+    ],
+    "withGlobalTauri": true
+  },
+  "build": {
+    "frontendDist": "../src"
+  },
+  "bundle": {
+    "active": true,
+    "createUpdaterArtifacts": true,
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico"
+    ],
+    "targets": [
+      "nsis"
+    ],
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser"
+      }
+    }
+  },
+  "identifier": "com.alexander.aioclient",
+  "plugins": {
+    "updater": {
+      "endpoints": [
+        "https://github.com/alexanderjonsson813-wq/aio-client/releases/latest/download/latest.json"
+      ],
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEZENUY3NEQzQ0U4Nzg2NTYKUldSV2hvZk8wM1JmL1djVm9oakdRcE13MCtkMWl3SE90UVowNjZvV2xzTHpyU3hNaDluNVJ4Q00K",
+      "windows": {
+        "installMode": "passive"
+      }
+    }
+  },
+  "productName": "AIO Client",
+  "version": "0.1.0"
+}

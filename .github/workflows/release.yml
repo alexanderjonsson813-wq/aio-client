@@ -1,0 +1,52 @@
+name: Release (Windows)
+
+# Körs när du pushar en tagg som börjar med v, t.ex. v0.1.0 eller v0.2.0.
+# Kan också startas manuellt under fliken Actions på GitHub.
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+jobs:
+  release-windows:
+    permissions:
+      contents: write # behövs för att skapa releasen och ladda upp filer
+    runs-on: windows-latest
+    steps:
+      - name: Hämta koden
+        uses: actions/checkout@v4
+
+      - name: Installera Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+
+      - name: Installera Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache för Rust-bygget
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Installera frontend-verktyg
+        run: npm install
+
+      # Bygger NSIS-installeraren, signerar uppdateringsfilen med din privata
+      # nyckel (GitHub-secret) och skapar en GitHub Release med latest.json.
+      # latest.json är filen klienten kollar för att se om en ny version finns.
+      # OBS: releaseDraft måste vara false — klienten ser inte utkast.
+      - name: Bygg och publicera release
+        uses: tauri-apps/tauri-action@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        with:
+          tagName: v__VERSION__
+          releaseName: "AIO Client v__VERSION__"
+          releaseBody: "Ladda ner installeraren nedan. Har du redan AIO Client installerad uppdaterar den sig själv via uppdateringsknappen i appen."
+          releaseDraft: false
+          prerelease: false
+          args: --bundles nsis

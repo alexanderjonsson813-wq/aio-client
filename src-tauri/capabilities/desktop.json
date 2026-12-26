@@ -1,0 +1,16 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "description": "Uppdateringsbehörigheter, bara på dator (Windows/macOS/Linux)",
+  "identifier": "desktop",
+  "permissions": [
+    "updater:default"
+  ],
+  "platforms": [
+    "windows",
+    "macOS",
+    "linux"
+  ],
+  "windows": [
+    "main"
+  ]
+}

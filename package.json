@@ -1,0 +1,14 @@
+{
+  "description": "AIO-klient för spelbibliotek, vänner och samtal (Tauri + Rust)",
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  },
+  "name": "aio-client",
+  "private": true,
+  "scripts": {
+    "build": "tauri build",
+    "dev": "tauri dev",
+    "tauri": "tauri"
+  },
+  "version": "0.1.0"
+}
